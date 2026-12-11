@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory(prefix='return-controls-',dir=ROOT/'build') as 
  originals={name:(work/name).read_text() for name in ['stdlib/result.hpp','stdlib/std.hpp','stdlib/result_json.hpp']}
  def run(unit,case=None):
   binary=work/'control'
-  compiled=subprocess.run([*compiler,'-std=c++17','-O0','-I',str(work/'include'),str(work/'tests'/unit),'-o',str(binary)],capture_output=True)
+  compiled=subprocess.run([*compiler,'-std=c++17','-O0',*(['-Wa,-mbig-obj'] if os.name=='nt' else []),'-I',str(work/'include'),str(work/'tests'/unit),'-o',str(binary)],capture_output=True)
   assert compiled.returncode==0,compiled.stderr.decode(errors='replace')
   result=subprocess.run([str(binary),*([case] if case else [])],capture_output=True)
   return result
