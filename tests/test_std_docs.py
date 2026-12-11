@@ -20,7 +20,7 @@ assert set(docs["signatures"]) == {
     *(f"method {typ}.{name}({', '.join(overload['params'])}) -> {overload['returns']}"
       for typ, body in schema["types"].items() for name, overloads in body.get("methods", {}).items() for overload in overloads),
 }
-assert len(docs["signatures"]) == 206
+assert len(docs["signatures"]) == 226
 assert docs["notes"]["bytes"]
 assert "StrMap.set" not in docs["signatures"]["method StrMap.set(string, string) -> StrMap"]["errors"]
 assert docs["signatures"]["fn math_pow(float, float) -> float"]["errors"] == []
@@ -29,7 +29,7 @@ assert "str_repeat: result size exceeds platform capacity" in docs["signatures"]
 assert "str_replace: result size exceeds platform capacity" in docs["signatures"]["fn str_replace(string, string, string) -> string"]["errors"]
 assert docs["signatures"]["fn str_match(string, string) -> bool"]["errors"] == []
 for signature, meta in docs["signatures"].items():
-    assert meta["area"] in {"string", "math", "collections", "file", "json", "encoding", "containers", "return"}, signature
+    assert meta["area"] in {"string", "math", "collections", "file", "json", "encoding", "containers", "return", "runtime", "rest"}, signature
     assert meta["summary"].strip(), signature
     assert isinstance(meta["errors"], list), signature
 print(f"PASS std docs ({len(docs['signatures'])} signatures)")

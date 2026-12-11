@@ -30,7 +30,7 @@ class MergeTests(unittest.TestCase):
 
     def test_canonical_matches_all_compatibility_fragments(self):
         types, functions = {}, {}
-        for name in ['string', 'math', 'collections', 'file', 'containers', 'json', 'encoding', 'result']:
+        for name in ['string', 'math', 'collections', 'file', 'containers', 'json', 'encoding', 'result', 'rest']:
             fragment = json.loads((root / f'stdlib/{name}.schema-fragment.json').read_text())
             for type_name, definition in fragment.get('types', {}).items():
                 types.setdefault(type_name, {'methods': {}})['methods'].update(definition.get('methods', {}))
@@ -40,7 +40,7 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(standard['name'], 'lmcode_std_v3')
         count = sum(len(overloads) for overloads in functions.values())
         count += sum(len(overloads) for item in types.values() for overloads in item['methods'].values())
-        self.assertEqual(count, 206)
+        self.assertEqual(count, 226)
 
     def test_preserves_host_metadata_and_input(self):
         host = self.host()
