@@ -11,7 +11,7 @@ with tempfile.TemporaryDirectory(prefix='invocation-faults-',dir=ROOT/'build')as
  original={p:(work/p).read_text()for p in paths}
  def run(case='',flags=()):
   binary=work/'unit'
-  p=subprocess.run([*cxx,'-std=c++17','-O0',*flags,'-I',str(work/'include'),str(work/'tests/invocation_results_test.cpp'),'-o',str(binary)],capture_output=True)
+  p=subprocess.run([*cxx,'-std=c++17','-O0',*(['-Wa,-mbig-obj'] if os.name=='nt' else []),*flags,'-I',str(work/'include'),str(work/'tests/invocation_results_test.cpp'),'-o',str(binary)],capture_output=True)
   assert p.returncode==0,p.stderr.decode(errors='replace')
   return subprocess.run([str(binary),case],capture_output=True)
  baseline=run();assert baseline.returncode==0,(baseline.stdout,baseline.stderr)
